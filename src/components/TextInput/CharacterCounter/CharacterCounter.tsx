@@ -13,10 +13,10 @@ export const CharacterCounter: React.FC<CharacterCounterProps> = ({
   const calculateStats = useCallback((inputText: string): TextStats => {
     const characterCount = inputText.length;
 
-const words = inputText.trim().split(/\s+/).filter(word => word.length > 0);
-const wordCount = inputText.trim() === '' ? 0 : words.length;
+    const words = inputText.trim().split(/\s+/).filter(word => word.length > 0);
+    const wordCount = inputText.trim() === '' ? 0 : words.length;
     const readingTime = wordCount / 200;
-    
+
     return {
       characterCount,
       wordCount,
@@ -24,11 +24,11 @@ const wordCount = inputText.trim() === '' ? 0 : words.length;
     };
   }, []);
 
-const stats = useMemo(() => calculateStats(text), [text, calculateStats]);
+  const stats = useMemo(() => calculateStats(text), [text, calculateStats]);
 
-const handleTextChange = useCallback((newText: string) => {
-  setText(newText);
-}, []);
+  const handleTextChange = useCallback((newText: string) => {
+    setText(newText);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">
@@ -64,13 +64,12 @@ const handleTextChange = useCallback((newText: string) => {
                 <span className="text-sm font-medium text-gray-600">
                   Target Reading Time: {targetReadingTime} minutes
                 </span>
-                <span className={`text-sm font-bold ${
-                  stats.readingTime <= targetReadingTime 
-                    ? 'text-green-600' 
-                    : 'text-red-600'
-                }`}>
-                  {stats.readingTime <= targetReadingTime 
-                    ? '✓ On target' 
+                <span className={`text-sm font-bold ${stats.readingTime <= targetReadingTime
+                  ? 'text-green-600'
+                  : 'text-red-600'
+                  }`}>
+                  {stats.readingTime <= targetReadingTime
+                    ? '✓ On target'
                     : `${(stats.readingTime - targetReadingTime).toFixed(1)} min over`}
                 </span>
               </div>

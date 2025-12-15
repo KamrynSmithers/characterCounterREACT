@@ -9,8 +9,8 @@ interface StatsDisplayProps {
   maxWords?: number;
 }
 
-export const StatsDisplay: React.FC<StatsDisplayProps> = ({ 
-  stats, 
+export const StatsDisplay: React.FC<StatsDisplayProps> = ({
+  stats,
   targetReadingTime,
   showReadingTime = true,
   minWords,
