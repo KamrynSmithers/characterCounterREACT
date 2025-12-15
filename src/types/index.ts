@@ -5,7 +5,9 @@ export interface TextInputProps {
   placeholder?: string;
   initialValue?: string;
 }
+
 // StatsDisplay component that shows various statistics about the text.
+
 export interface TextStats {
   characterCount: number;
   wordCount: number;
