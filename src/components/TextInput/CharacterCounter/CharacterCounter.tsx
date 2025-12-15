@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useMemo } from 'react'
-import { CharacterCounterProps, TextStats } from '../../types'
-import { TextInput } from '../TextInput/TextInput'
-import { StatsDisplay } from '../StatsDisplay/StatsDisplay'
+import { CharacterCounterProps, TextStats } from '../../../types';
+import { TextInput } from '../TextInput';
+import { StatsDisplay } from '../StatsDisplay/StatsDisplay';
 
 export const CharacterCounter: React.FC<CharacterCounterProps> = ({
   minWords = 25,
@@ -13,11 +13,8 @@ export const CharacterCounter: React.FC<CharacterCounterProps> = ({
   const calculateStats = useCallback((inputText: string): TextStats => {
     const characterCount = inputText.length;
 
-        // Calculate word count (split by whitespace and filter empty strings)
-    const words = inputText.trim().split(/\s+/).filter(word => word.length > 0);
-    const wordCount = inputText.trim() === '' ? 0 : words.length;
-    
-    // Calculate reading time (average reading speed: 200 words per minute)
+const words = inputText.trim().split(/\s+/).filter(word => word.length > 0);
+const wordCount = inputText.trim() === '' ? 0 : words.length;
     const readingTime = wordCount / 200;
     
     return {
@@ -27,11 +24,11 @@ export const CharacterCounter: React.FC<CharacterCounterProps> = ({
     };
   }, []);
 
-  const stats = useMemo(() => calculateStats(text), [text, calculateStats]);
+const stats = useMemo(() => calculateStats(text), [text, calculateStats]);
 
-  const handleTextChange = useCallback((newText: string) => {
-    setText(newText);
-  }, []);
+const handleTextChange = useCallback((newText: string) => {
+  setText(newText);
+}, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">

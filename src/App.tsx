@@ -1,7 +1,4 @@
-import React from 'react';
-import './App.css'
-import { CharacterCounter } from './components/CharacterCounter/CharacterCounter';
-
+import { CharacterCounter } from "./components/TextInput/CharacterCounter/CharacterCounter"
 
 
 function App() {
@@ -13,6 +10,5 @@ function App() {
     />
   );
 }
-
 
 export default App
